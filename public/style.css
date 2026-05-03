@@ -1,0 +1,203 @@
+:root {
+  --primary: #2e7d32;
+  --bg: linear-gradient(135deg, #e8f5e9, #ffffff);
+}
+
+body {
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+  background: var(--bg);
+  transition: 0.5s;
+}
+
+/* CONTAINER */
+.container {
+  max-width: 900px;
+  margin: auto;
+  padding: 40px 20px;
+  text-align: center;
+}
+
+.judul {
+  font-family: "Big Shoulders", sans-serif;
+  font-size: 60px;
+  color: var(--primary);
+}
+
+/* CARD */
+.card {
+  background: white;
+  padding: 25px;
+  border-radius: 16px;
+  margin-top: 25px;
+}
+
+/* GRID */
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.section {
+  text-align: left;
+}
+
+/* INPUT */
+input, select {
+  width: 100%;
+  padding: 12px;
+  margin-top: 5px;
+  border-radius: 10px;
+  border: 1px solid #ddd;
+}
+
+/* BUTTON */
+button {
+  width: 100%;
+  padding: 14px;
+  margin-top: 20px;
+  background: linear-gradient(135deg, #43a047, #2e7d32);
+  color: white;
+  border: none;
+  border-radius: 12px;
+}
+
+/* HASIL */
+#hasil {
+  opacity: 0;
+  transform: scale(0.9);
+  transition: 0.4s;
+  margin-top: 20px;
+  padding: 15px;
+  border-radius: 10px;
+  background: #f1f8f4;
+}
+
+#hasil.show {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* GRAFIK */
+.bar-bg {
+  background: #eee;
+  height: 12px;
+  border-radius: 6px;
+}
+.bar-fill {
+  height: 100%;
+  width: 0;
+  transition: 1s;
+}
+.blue { background: #3498db; }
+.green { background: #2ecc71; }
+.purple { background: #9b59b6; }
+
+/* TIPS */
+.tips-section {
+  margin-top: 25px;
+  padding: 20px;
+  border-radius: 15px;
+  background: #fafafa;
+}
+.completed-tip {
+  text-decoration: line-through;
+  color: #999;
+}
+
+/* ANIMASI */
+.fade-up {
+  opacity: 0;
+  transform: translateY(20px);
+  animation: fadeUp 0.8s ease forwards;
+}
+.fade-in {
+  opacity: 0;
+  animation: fadeIn 1s ease forwards;
+}
+.delay-1 { animation-delay: 0.2s; }
+.delay-2 { animation-delay: 0.4s; }
+.delay-3 { animation-delay: 0.6s; }
+
+@keyframes fadeUp {
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeIn {
+  to { opacity: 1; }
+}
+
+/* MOBILE */
+@media (max-width: 768px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+  .judul {
+    font-size: 40px;
+  }
+}
+/* RESET LIST */
+#tips-list {
+  list-style: none;
+  padding: 0;
+  margin: 20px auto;
+  max-width: 300px; /* biar center & konsisten */
+}
+
+/* ITEM */
+#tips-list li {
+  display: grid;
+  grid-template-columns: 24px 1fr;
+  align-items: center;
+
+  gap: 12px;
+  padding: 10px 12px;
+  margin-bottom: 10px;
+
+  border-radius: 10px;
+  background: #f9f9f9;
+
+  text-align: left; /* penting biar teks rapi */
+}
+
+/* CHECKBOX */
+.tip-check {
+  width: 18px;
+  height: 18px;
+  margin: 0; /* hilangkan offset aneh */
+  display: block;
+}
+
+/* TEXT */
+#tips-list span {
+  display: block;
+}
+
+/* DONE */
+.completed-tip {
+  text-decoration: line-through;
+  color: #999;
+}
+
+/* KOTAK PESAN */
+#pesan-motivasi {
+  margin-top: 20px;
+  padding: 15px;
+  border-radius: 12px;
+  background: #e8f5e9;
+  color: #2e7d32;
+  font-weight: 500;
+
+  opacity: 0;
+  transform: translateY(10px);
+  transition: 0.3s;
+
+  max-width: 500px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+#pesan-motivasi.show {
+  opacity: 1;
+  transform: translateY(0);
+}

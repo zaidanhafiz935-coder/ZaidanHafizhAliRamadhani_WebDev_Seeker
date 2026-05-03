@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Eco-Track</title>
+
+  <!-- FONT -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders:wght@400;700&display=swap" rel="stylesheet">
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="container fade-in">
+
+  <!-- JUDUL -->
+  <h1 class="judul fade-up delay-1">Eco-Track</h1>
+  <h2 class="fade-up delay-2">Carbon Footprint Calculator 🍃</h2>
+
+  <p class="fade-up delay-3">
+    Hitung jejak karbon harian dari transportasi dan penggunaan energi.
+  </p>
+
+  <div class="card fade-up delay-2">
+
+    <!-- FORM -->
+    <form id="form">
+      <div class="grid">
+
+        <!-- TRANSPORT -->
+        <div class="section">
+          <h3>🚗 Transportasi</h3>
+
+          <label for="kendaraan">Jenis Kendaraan</label>
+          <select id="kendaraan">
+            <option value="motor">Motor</option>
+            <option value="mobil">Mobil</option>
+          </select>
+
+          <label for="jarak">Jarak (km)</label>
+          <input type="number" id="jarak" placeholder="Contoh: 10" required>
+        </div>
+
+        <!-- ENERGI -->
+        <div class="section">
+          <h3>⚡ Energi</h3>
+
+          <label for="ac">Durasi AC (jam)</label>
+          <input type="number" id="ac" placeholder="Contoh: 3" required>
+
+          <label for="laptop">Durasi Laptop (jam)</label>
+          <input type="number" id="laptop" placeholder="Contoh: 5" required>
+        </div>
+
+      </div>
+
+      <button type="submit">Hitung Total Emisi</button>
+    </form>
+
+    <!-- HASIL -->
+    <div id="hasil"></div>
+
+    <!-- GRAFIK (A3) -->
+    <div id="grafik-section" style="display: none; margin-top: 25px;">
+      <h4>Visualisasi Emisi</h4>
+
+      <div class="bar-group">
+        <label>Transportasi</label>
+        <div class="bar-bg">
+          <div id="bar-transport" class="bar-fill blue"></div>
+        </div>
+      </div>
+
+      <div class="bar-group">
+        <label>AC</label>
+        <div class="bar-bg">
+          <div id="bar-ac" class="bar-fill green"></div>
+        </div>
+      </div>
+
+      <div class="bar-group">
+        <label>Laptop</label>
+        <div class="bar-bg">
+          <div id="bar-laptop" class="bar-fill purple"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TIPS (A2) -->
+    <div class="tips-section">
+      <h3>🌱 Tips Hijau</h3>
+
+      <ul id="tips-list">
+        <li>
+          <input type="checkbox" class="tip-check">
+          <span>Gunakan sepeda untuk jarak dekat🚲</span>
+        </li>
+        <li>
+          <input type="checkbox" class="tip-check">
+          <span>Atur suhu AC minimal 24°C🌡️</span>
+        </li>
+        <li>
+          <input type="checkbox" class="tip-check">
+          <span>Cabut charger jika penuh🔋</span>
+        </li>
+        <li>
+          <input type="checkbox" class="tip-check">
+          <span>Matikan lampu saat keluar ruangan💡</span>
+        </li>
+      </ul>
+
+      <!-- KOTAK KOMENTAR -->
+      <div id="pesan-motivasi"></div>
+    </div>
+
+  </div>
+</div>
+
+<!-- JS -->
+<script src="script.js"></script>
+
+</body>
+</html>
